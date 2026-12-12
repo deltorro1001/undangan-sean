@@ -116,8 +116,9 @@ function BankSection() {
 function createWhatsAppUrl(invitationUrl, guestName) {
   const message = [
     'Assalamu’alaikum.',
-    guestName ? 'Kepada Yth. ' + guestName + ',' : '',
-    'Kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri tasyakuran khitanan ' + event.child + '.',
+    ...(guestName ? ['Kepada Yth. *' + guestName + '*'] : []),
+    '',
+    'Kami mengundang Bpk/Ibu/Saudara/i untuk menghadiri tasyakuran khitanan ' + event.child + '.',
     event.dateLabel + ', pukul ' + event.timeLabel + '.',
     '',
     'Buka undangan, lokasi acara, dan detail lainnya:',
@@ -131,14 +132,15 @@ function createWhatsAppUrl(invitationUrl, guestName) {
 
 export default function App() {
   const params = new URLSearchParams(window.location.search);
-  const invitationUrl = new URL(window.location.pathname, window.location.origin).href;
+  const invitationUrl = new URL(window.location.pathname, window.location.origin);
+  invitationUrl.searchParams.set('v', '2');
 
   if (params.get('admin') === '1') {
-    return <GuestSender invitationUrl={invitationUrl} createWhatsAppUrl={createWhatsAppUrl} />;
+    return <GuestSender invitationUrl={invitationUrl.href} createWhatsAppUrl={createWhatsAppUrl} />;
   }
 
   const guestName = params.get('to')?.trim().slice(0, 80);
-  return <Invitation guestName={guestName} invitationUrl={invitationUrl} />;
+  return <Invitation guestName={guestName} invitationUrl={invitationUrl.href} />;
 }
 
 function Invitation({ guestName, invitationUrl }) {
