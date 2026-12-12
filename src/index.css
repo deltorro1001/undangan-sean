@@ -11,3 +11,16 @@ section[id] {
   html { scroll-behavior: auto; }
   .reveal { animation: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal-pending {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .scroll-reveal-pending.scroll-reveal-visible,
+  .scroll-reveal-pending:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+}
