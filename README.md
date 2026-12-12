@@ -20,3 +20,8 @@ Isi `name`, `accountNumber`, dan `holder` untuk setiap rekening pada daftar `ban
 ## Catatan penting
 - RSVP saat ini adalah DEMO: data disimpan di localStorage browser pengunjung, belum terkirim ke pemilik acara. Untuk RSVP sungguhan, tambahkan backend seperti Supabase atau Firebase.
 - Deploy dapat dilakukan ke Vercel atau Netlify setelah menjalankan `npm run build`.
+
+
+## Mengirim undangan personal
+
+Buka `?admin=1` pada alamat undangan, isi nama tamu, lalu salin tautan atau buka pesan di WhatsApp. Pilih kontak dan kirim pesan dari WhatsApp. Halaman pengirim ini berjalan di browser tanpa akun admin dan tidak menyimpan daftar tamu.

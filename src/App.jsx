@@ -3,6 +3,7 @@ import{CalendarDays,MapPin,MailOpen,Share2,Heart,CheckCircle2,Clock3,ArrowDown,L
 import { QRCodeCanvas } from 'qrcode.react';
 import{event}from './config';
 import locationThumbnail from './assets/lokasi-acara.jpg';
+import GuestSender from './GuestSender';
 import seanPortrait from './assets/sean-rafqa-fawwaz.jpeg';
 const pad=n=>String(n).padStart(2,'0');
 function countdown(){const diff=Math.max(0,new Date(event.date).getTime()-Date.now());return{hari:Math.floor(diff/86400000),jam:Math.floor(diff/3600000)%24,menit:Math.floor(diff/60000)%60,detik:Math.floor(diff/1000)%60};}
@@ -112,8 +113,35 @@ function BankSection() {
   );
 }
 
+function createWhatsAppUrl(invitationUrl, guestName) {
+  const message = [
+    'Assalamu’alaikum.',
+    guestName ? 'Kepada Yth. ' + guestName + ',' : '',
+    'Kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri tasyakuran khitanan ' + event.child + '.',
+    event.dateLabel + ', pukul ' + event.timeLabel + '.',
+    '',
+    'Buka undangan, lokasi acara, dan detail lainnya:',
+    invitationUrl,
+    '',
+    'Salam hangat,',
+    event.parents,
+  ].join('\n');
+  return 'https://wa.me/?text=' + encodeURIComponent(message);
+}
+
 export default function App() {
-const guestName = new URLSearchParams(window.location.search).get('to')?.trim().slice(0, 80);
+  const params = new URLSearchParams(window.location.search);
+  const invitationUrl = new URL(window.location.pathname, window.location.origin).href;
+
+  if (params.get('admin') === '1') {
+    return <GuestSender invitationUrl={invitationUrl} createWhatsAppUrl={createWhatsAppUrl} />;
+  }
+
+  const guestName = params.get('to')?.trim().slice(0, 80);
+  return <Invitation guestName={guestName} invitationUrl={invitationUrl} />;
+}
+
+function Invitation({ guestName, invitationUrl }) {
 const guest = guestName || 'Tamu Undangan';
 const [opened, setOpened] = useState(false);
 const content = useRef(null);
@@ -167,18 +195,7 @@ function openInvitation() {
 }
 
 const isPublished = window.location.protocol === 'https:';
-const shareUrl = new URL(window.location.pathname, window.location.origin);
-const whatsappMessage = [
-  'Assalamu’alaikum. Kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri tasyakuran khitanan ' + event.child + '.',
-  event.dateLabel + ', pukul ' + event.timeLabel + '.',
-  '',
-  'Buka undangan, lokasi acara, dan detail lainnya:',
-  shareUrl.href,
-  '',
-  'Salam hangat,',
-  event.parents,
-].join('\n');
-const whatsappUrl = 'https://wa.me/?text=' + encodeURIComponent(whatsappMessage);
+const whatsappUrl = createWhatsAppUrl(invitationUrl);
 
 function submit(event) {
   event.preventDefault();
