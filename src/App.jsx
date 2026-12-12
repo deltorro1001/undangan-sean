@@ -118,7 +118,7 @@ function createWhatsAppUrl(invitationUrl, guestName) {
     'Assalamu’alaikum.',
     ...(guestName ? ['Kepada Yth. *' + guestName + '*'] : []),
     '',
-    'Kami mengundang Bpk/Ibu/Saudara/i untuk menghadiri tasyakuran khitanan ' + event.child + '.',
+    'Kami mengundang Bpk/Ibu/Saudara/i untuk menghadiri tasyakuran khitanan *' + event.child + '*.',
     event.dateLabel + ', pukul ' + event.timeLabel + '.',
     '',
     'Buka undangan, lokasi acara, dan detail lainnya:',
