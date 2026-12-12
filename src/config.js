@@ -6,6 +6,7 @@ export const event = {
   timeLabel: '10.00 WIB sampai dengan selesai',
   venue: 'Lokasi Tasyakuran',
   address: 'Jalan Raden Patah, Gg. H. Umar RT.05 RW.03 No.68, Parung Serab, Ciledug, Kota Tangerang',
+  mapsQuery: '-6.2505833,106.7048056',
   banks: [
     { name: 'BCA', accountNumber: '3452682696', holder: 'Putri Nur Indah Sari' },
     { name: 'Mandiri', accountNumber: '0700006181783', holder: 'Holys' },

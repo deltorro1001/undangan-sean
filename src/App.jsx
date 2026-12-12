@@ -3,6 +3,7 @@ import{CalendarDays,MapPin,MailOpen,Share2,Heart,CheckCircle2,Clock3,ArrowDown,L
 import { QRCodeCanvas } from 'qrcode.react';
 import{event}from './config';
 import InvitationMusic from './InvitationMusic';
+import locationThumbnail from './assets/lokasi-acara.jpg';
 import seanPortrait from './assets/sean-rafqa-fawwaz.jpeg';
 const pad=n=>String(n).padStart(2,'0');
 function countdown(){const diff=Math.max(0,new Date(event.date).getTime()-Date.now());return{hari:Math.floor(diff/86400000),jam:Math.floor(diff/3600000)%24,menit:Math.floor(diff/60000)%60,detik:Math.floor(diff/1000)%60};}
@@ -10,20 +11,22 @@ function Ornament(){return <div aria-hidden="true" className="mx-auto my-6 flex 
 function LocationSection() {
   const query = encodeURIComponent(event.mapsQuery || event.address);
   const mapsUrl = event.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${query}`;
-  const embedUrl = `https://maps.google.com/maps?q=${query}&z=16&output=embed`;
 
   return (
     <section data-scroll-reveal id="lokasi" aria-labelledby="judul-lokasi" className="px-5 py-20 text-center">
       <MapPin aria-hidden="true" className="mx-auto mb-5 text-sage" />
       <h2 id="judul-lokasi" className="font-display text-4xl">Lokasi Acara</h2>
       <div className="mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-sage/25 bg-white text-left shadow-lg shadow-forest/5">
-        <iframe
-          className="block h-72 w-full border-0 bg-cream sm:h-96"
-          src={embedUrl}
-          title={event.mapsIsExample ? 'Contoh peta lokasi' : 'Peta lokasi acara'}
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="block focus-visible:outline-offset-[-4px]">
+          <img
+            src={locationThumbnail}
+            alt="Tampak depan lokasi acara di Google Street View. Buka lokasi di Google Maps."
+            width="1440"
+            height="741"
+            loading="lazy"
+            className="block h-auto w-full"
+          />
+        </a>
         <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="min-w-0 break-words">
             <h3 className="font-display text-2xl">{event.venue}</h3>
