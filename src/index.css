@@ -1,0 +1,13 @@
+@tailwind base;@tailwind components;@tailwind utilities;html{scroll-behavior:smooth}body{margin:0;background:#f7f5ef;color:#29483d;font-family:'DM Sans',sans-serif}.pattern{background-image:radial-gradient(#71857733 1px,transparent 1px);background-size:20px 20px}.reveal{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+:focus-visible {
+  outline: 2px solid #29483d;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { animation: none; }
+}
